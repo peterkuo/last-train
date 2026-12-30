@@ -5,102 +5,350 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="last-train — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Last Train — a minimalist retro precision train-stopping game with a 7-notch power/brake lever and 3-station total error score.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="last-train">
-  <meta property="og:description" content="last-train — a simple offline counter for phones, tablets and desktops.">
-  <title>last-train</title>
+  <meta property="og:title" content="Last Train">
+  <meta property="og:description" content="Control throttle, coast, and brake to stop right on the 0.0m station mark across 3 routes with slopes. GEO & LCD themes.">
+  <title>Last Train</title>
   <meta name="robots" content="noindex">
   <style>
-:root { --bg:#f5f3ec; --surface:#fffef9; --ink:#2c382f; --accent:#345747; --line:#e5e5dc; --radius:12px; --tap-min:44px; font: 100%/1.5 system-ui,sans-serif; background:var(--bg); color:var(--ink) }
-* { box-sizing:border-box }
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --ink: #232a25;
+  --soft: #5c665f;
+  --accent: #2f5a47;
+  --accent-ink: #f8f7f2;
+  --line: #dfddd3;
+  --btn: #e8e6dc;
+  --track-frame: #1c2023;
+  --radius: 12px;
+  --top-gap: 40px;
+  font: 100%/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body[data-theme="lcd"] {
+  --bg: #d9dfc9;
+  --surface: #e6ebd7;
+  --ink: #1e271b;
+  --soft: #43503d;
+  --accent: #222e1f;
+  --accent-ink: #d9dfc9;
+  --line: #b4bfa0;
+  --btn: #c8d1b5;
+  --track-frame: #9aa880;
+}
+
+* { box-sizing: border-box; }
 [hidden] { display: none !important; }
-/* Keep the backdrop full-bleed and the header below the upper blur. */
-:root { --top-gap: 40px }
-@supports (height: 1svh) {
-  :root { --top-gap: clamp(40px,6svh,72px) }
-}
-@media (max-width: 600px) {
-  :root { --top-gap: 12px }
-}
-@media (max-height: 500px) {
-  :root { --top-gap: 28px }
-}
-body { margin:0; padding:calc(env(safe-area-inset-top,0px) + var(--top-gap)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left)); min-height:100vh; min-height:100dvh; display:grid; justify-items:center }
-main { width:min(100%,44rem); min-width:0; display:grid; grid-template-rows:auto 1fr auto auto; gap:clamp(10px,2vh,24px) }
-header,form,section { display:flex; gap:10px; align-items:center; justify-content:space-between }
-strong { overflow-wrap:anywhere }
-header small { margin-inline-end:auto; user-select:text; -webkit-user-select:text; pointer-events:auto; white-space:nowrap }
-button,select,#offline { min-width:44px; min-height:46px; font:inherit; border:0; border-radius:12px; background:#e5e5dc; color:inherit; padding:8px; cursor:pointer; touch-action:manipulation }
-select { max-width:35%; font-size:1rem }
-#language { min-width:min(7.4rem,100%); max-width:100%; white-space:nowrap }
-.lang-row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:.75rem }
-.lang-row label { font-weight:600; flex:0 0 auto }
-.lang-row #language { flex:1 1 auto; min-width:min(7.4rem,100%); max-width:100% }
-button:active { filter:brightness(.88) }
-:focus-visible { outline:3px solid #246454; outline-offset:2px }
-output { place-self:center; font:500 clamp(2rem,14vmin,7rem)/1.2 system-ui; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; max-width:100% }
-section button { flex:1; font-size:2.5rem; min-height:clamp(64px,17vh,160px) }
-#add { background:#345747; color:white }
-dialog { color:inherit; width:min(92vw,28rem); max-height:86dvh; overflow:auto; border:0; border-radius:18px; background:#fffef9; padding:20px }
-dialog::backdrop { background:#262d294d }
-h2 { margin:0 }
-h3 { margin-bottom:.25rem }
-p { margin-top:.25rem }
-#share { display:block; width:100%; margin-top:.75rem; background:var(--line,#e5e5dc); overflow-wrap:anywhere }
-#offline { display:block; margin-top:1rem; text-align:center }
-footer { border-top:1px solid #d3d3c9; margin-top:1.5rem; padding-top:1rem; font-size:.92rem }
-.footer-links { display:flex; flex-direction:column; align-items:flex-start; gap:.25rem }
-.footer-links a { min-height:44px; display:inline-flex; align-items:center }
-footer a,summary { color:#345747; cursor:pointer }
-pre { white-space:pre-wrap; overflow-wrap:anywhere }
+@supports (height: 1svh) { :root { --top-gap: clamp(20px, 3svh, 40px); } }
+@media (max-width: 600px) { :root { --top-gap: 8px; } }
+@media (max-height: 500px) { :root { --top-gap: 6px; } }
 
-#update[hidden] { display: none }
-#update { max-width:100%; padding:8px 12px; border-radius:10px; background:#e5e5dc; overflow-wrap:anywhere }
-#update:disabled { opacity:.6 }
-#updateStatus:not(:empty) { display:block; margin-block:6px; font-size:.94rem }
-#offline { overflow-wrap:anywhere }
+html, body { margin: 0; padding: 0; min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--ink); }
+body {
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+           max(14px, env(safe-area-inset-right, 0px))
+           max(12px, env(safe-area-inset-bottom, 0px))
+           max(14px, env(safe-area-inset-left, 0px));
+  display: flex;
+  justify-content: center;
+}
 
-/* Keep the release chooser inside Help. Allow long labels and large text. */
-#versions { margin-block:1rem; border-block:1px solid var(--line,#d3d3c9); overflow-wrap:anywhere }
-#versions summary { display:list-item; margin:0; padding-block:12px; min-height:46px; font-weight:600; cursor:pointer }
-#versions[open] { padding-bottom:10px }
-#versions p { margin:6px 0 12px; font-size:.94rem; line-height:1.5 }
-.current-version { font-weight:600 }
-#pastVersions { list-style:none; padding:0; margin:0 }
-#pastVersions li { display:flex; align-items:center; gap:6px; padding:8px 0; border-top:1px solid var(--line,#d3d3c9); flex-wrap:wrap }
-#pastVersions div { flex:1 0 6rem; font-weight:600; font-variant-numeric:tabular-nums }
-#pastVersions time { display:block; font-weight:400; font-size:.85rem; color:var(--soft,inherit) }
-#pastVersions a,#allVersions { display:flex; align-items:center; justify-content:center; font:inherit; color:inherit; background:var(--line,#e5e5dc); text-decoration:none; padding:8px 12px; border-radius:12px; min-width:48px; min-height:44px; text-align:center; touch-action:manipulation }
-#pastVersions span { display:flex; flex-wrap:wrap; gap:6px; flex:2 0 max-content; max-width:100% }
-#pastVersions a { flex:1 0 auto; min-width:4rem; max-width:100%; overflow-wrap:break-word }
-#allVersions { width:100%; margin-top:4px; cursor:pointer }
-#versions [hidden] { display:none }
-#versions :focus-visible { outline:2px solid currentColor; outline-offset:-2px }
-#pastVersions a:active { opacity:.72 }
-#toast { display:none; position:fixed; inset:max(14px,env(safe-area-inset-top,0px)) auto auto 50%; transform:translateX(-50%); margin:0; padding:10px 16px; border:0; border-radius:999px; background:var(--ink); color:var(--surface); font-size:.94rem; max-width:min(92vw,24rem); text-align:center; box-shadow:0 6px 20px #0003; pointer-events:none; opacity:0; transition:opacity .18s ease }
-#toast:popover-open, #toast.show { display:block; opacity:1 }
+.app-shell { width: min(100%, 56rem); min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
+.brand { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
+.brand strong { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+.meta-line { font-size: 0.82rem; color: var(--soft); white-space: nowrap; user-select: text; -webkit-user-select: text; }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+button, select, #offline {
+  min-width: 44px; min-height: 44px; font: inherit; border: 0; border-radius: 10px;
+  background: var(--btn); color: inherit; padding: 8px 12px; cursor: pointer; touch-action: manipulation;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+button:active:not(:disabled) { filter: brightness(0.92); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.icon-btn { width: 44px; height: 44px; padding: 0; font-weight: 700; }
+.pill-btn { height: 44px; padding: 0 12px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; }
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 16px; align-items: start; min-width: 0; }
+.stage-col { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+
+.mobile-hud {
+  display: none; width: 100%; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 6px 12px; align-items: center; justify-content: space-between; gap: 8px;
+}
+.mh-item { display: flex; flex-direction: column; min-width: 0; }
+.mh-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--soft); line-height: 1.1; }
+.mh-item output { font-size: 1.02rem; font-weight: 700; line-height: 1.2; }
+
+.stage-wrap {
+  position: relative; width: 100%; max-width: 520px; aspect-ratio: 440 / 260;
+  background: var(--track-frame); border-radius: 14px; overflow: hidden; border: 2px solid var(--line);
+  user-select: none; -webkit-user-select: none;
+}
+#track { display: block; width: 100%; height: 100%; }
+
+.stage-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(20, 24, 26, 0.56); }
+body[data-theme="lcd"] .stage-overlay { background: rgba(154, 168, 128, 0.8); }
+
+.overlay-card {
+  width: min(100%, 280px); max-height: 100%; overflow-y: auto; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 14px; padding: 14px 12px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.overlay-title { margin: 0; font-size: 1.25rem; font-weight: 800; }
+.overlay-sub { margin: 0; font-size: 0.84rem; color: var(--soft); }
+.badge-new { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+.final-score { font-size: 2rem; font-weight: 800; line-height: 1.05; }
+.overlay-actions { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.primary-btn { width: 100%; min-height: 44px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.secondary-btn { width: 100%; min-height: 44px; background: var(--btn); color: var(--ink); font-weight: 600; }
+
+.lever-bar { width: min(100%, 520px); display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.notch-btn {
+  min-width: 0; min-height: 50px; padding: 4px 2px; background: var(--surface); border: 1px solid var(--line);
+  font-size: 0.86rem; font-weight: 700; border-radius: 10px;
+}
+.notch-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+.side-panel { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stat-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--soft); }
+.stat-num { font-size: 1.35rem; font-weight: 800; line-height: 1.15; }
+.slope-row { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--soft); }
+.slope-row strong { color: var(--ink); }
+
+.log-head { font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+.stop-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.stop-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.84rem; padding: 4px 0; border-top: 1px solid var(--line); }
+.stop-list li:first-child { border-top: 0; }
+.stop-empty { margin: 4px 0 0; font-size: 0.82rem; color: var(--soft); }
+
+.action-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.share-btn { width: 100%; min-height: 44px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.desk-keys { margin: 0; font-size: 0.78rem; color: var(--soft); }
+
+dialog { color: var(--ink); width: min(92vw, 28rem); max-height: 86dvh; overflow: auto; border: 0; border-radius: 16px; background: var(--surface); padding: 20px; }
+dialog::backdrop { background: rgba(25, 32, 28, 0.45); }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+h2 { margin: 0; font-size: 1.2rem; }
+h3 { margin: 1rem 0 0.25rem; font-size: 0.95rem; }
+p { margin-top: 0.25rem; }
+.lang-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 0.75rem; }
+.lang-row label { font-weight: 600; flex: 0 0 auto; }
+#language { flex: 1 1 auto; min-width: min(7.4rem, 100%); max-width: 100%; white-space: nowrap; }
+.how-to { margin-top: 0.75rem; padding-top: 0.5rem; border-top: 1px solid var(--line); }
+.how-to ul { margin: 0.35rem 0 0; padding-inline-start: 1.2rem; font-size: 0.9rem; line-height: 1.5; }
+.how-to li { margin-bottom: 0.35rem; }
+#offline { display: block; margin-top: 1rem; text-align: center; overflow-wrap: anywhere; }
+#update[hidden] { display: none; }
+#update { max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--btn); overflow-wrap: anywhere; margin-top: 0.75rem; }
+#update:disabled { opacity: 0.6; }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.92rem; }
+footer { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 0.85rem; font-size: 0.9rem; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+footer a, summary { color: var(--accent); cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; cursor: pointer; }
+#versions[open] { padding-bottom: 10px; }
+#versions p { margin: 6px 0 12px; font-size: 0.92rem; line-height: 1.5; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.84rem; color: var(--soft); }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; background: var(--btn); text-decoration: none; padding: 8px 12px; border-radius: 10px; min-width: 48px; min-height: 44px; text-align: center; touch-action: manipulation; }
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word; }
+#allVersions { width: 100%; margin-top: 4px; cursor: pointer; }
+
+#toast {
+  display: none; position: fixed; inset: max(14px, env(safe-area-inset-top, 0px)) auto auto 50%;
+  transform: translateX(-50%); margin: 0; padding: 10px 16px; border: 0; border-radius: 999px;
+  background: var(--ink); color: var(--surface); font-size: 0.92rem; max-width: min(92vw, 24rem);
+  text-align: center; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); pointer-events: none; opacity: 0; transition: opacity 0.18s ease;
+}
+#toast:popover-open, #toast.show { display: block; opacity: 1; }
+
+@media (max-width: 859px) {
+  .app-shell { gap: 8px; }
+  .topbar { min-height: 44px; }
+  .brand strong { font-size: 1.05rem; }
+  .meta-line { font-size: 0.74rem; }
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .mobile-hud { display: flex; }
+  .stage-wrap { max-width: 100%; }
+  .lever-bar { width: 100%; }
+  .telemetry-card, .info-card { display: none; }
+  .side-panel { gap: 8px; }
+  .card { padding: 8px 10px; }
+}
+
+@media (max-height: 500px) and (min-width: 600px) {
+  body { padding-block: 4px; }
+  .app-shell { gap: 4px; }
+  .topbar { min-height: 44px; }
+  .workspace { grid-template-columns: minmax(0, 1fr) 280px; gap: 10px; align-items: stretch; }
+  .stage-col { gap: 6px; justify-content: center; }
+  .mobile-hud { display: none; }
+  .telemetry-card { display: block; }
+  .info-card, .log-card { display: none; }
+  .stage-wrap { position: relative; max-height: calc(100dvh - 116px); width: auto; }
+  .stage-overlay { inset: 0; padding: 6px; border-radius: 12px; }
+  .overlay-card { width: 100%; padding: 8px 10px; gap: 4px; }
+  .overlay-title { font-size: 1.05rem; }
+  .final-score { font-size: 1.45rem; }
+  .notch-btn { min-height: 44px; font-size: 0.8rem; }
+  .side-panel { gap: 6px; }
+  .card { padding: 7px 10px; }
+  .stat-grid { gap: 4px; }
+  .stat-num { font-size: 1.15rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
-<body>
-  <main>
-    <header>
-      <strong dir="ltr">last-train</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+<body data-theme="geo">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <strong data-text="appTitle">Last Train</strong>
+        <span class="meta-line" dir="ltr"><small id="version"></small> · by TaiOne</span>
+      </div>
+      <div class="top-actions">
+        <button id="themeToggle" type="button" class="pill-btn" aria-label="Switch visual theme">GEO</button>
+        <button id="muteBtn" type="button" class="icon-btn" aria-label="Toggle sound" aria-pressed="false">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
-  </main>
+
+    <main class="workspace">
+      <section class="stage-col" aria-label="Train track gauge">
+        <div class="mobile-hud" aria-live="off">
+          <div class="mh-item">
+            <span class="mh-label" data-text="station">Station</span>
+            <output id="mStationVal" class="num" dir="ltr">1/3</output>
+          </div>
+          <div class="mh-item">
+            <span class="mh-label" data-text="remain">To Mark</span>
+            <output id="mRemainVal" class="num" dir="ltr">240m</output>
+          </div>
+          <div class="mh-item">
+            <span class="mh-label" data-text="speed">Speed</span>
+            <output id="mSpeedVal" class="num" dir="ltr">50 km/h</output>
+          </div>
+        </div>
+
+        <div class="stage-wrap">
+          <canvas id="track" width="440" height="260" role="img" aria-label="Train braking distance gauge"></canvas>
+
+          <div id="stageOverlay" class="stage-overlay" hidden>
+            <div id="panelStation" class="overlay-card" hidden>
+              <span id="stopGradeBadge" class="badge-new">S</span>
+              <h2 class="overlay-title" data-text="stopped">Stopped</h2>
+              <output id="stopErrorVal" class="final-score num" dir="ltr">0.0m</output>
+              <p class="overlay-sub"><span data-text="score">Score</span>: <strong id="stopScoreVal" class="num" dir="ltr">0</strong></p>
+              <button id="nextStationBtn" type="button" class="primary-btn" data-text="nextStation">Next Station</button>
+            </div>
+
+            <div id="panelSummary" class="overlay-card" hidden>
+              <span id="newBestBadge" class="badge-new" data-text="newBest" hidden>New Best</span>
+              <h2 class="overlay-title" data-text="lineComplete">Line Complete</h2>
+              <output id="totalScoreVal" class="final-score num" dir="ltr">0</output>
+              <p class="overlay-sub"><span data-text="totalErr">Total Error</span>: <strong id="totalErrVal" class="num" dir="ltr">0.0m</strong></p>
+              <div class="overlay-actions">
+                <button id="retryBtn" type="button" class="primary-btn" data-text="playAgain">Play Again</button>
+                <button id="overlayShareBtn" type="button" class="secondary-btn" data-text="shareChallenge">Share</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lever-bar" role="group" aria-label="Master controller">
+          <button id="btnB3" type="button" class="notch-btn brake" data-notch="-3">B3</button>
+          <button id="btnB2" type="button" class="notch-btn brake" data-notch="-2">B2</button>
+          <button id="btnB1" type="button" class="notch-btn brake" data-notch="-1">B1</button>
+          <button id="btnN0" type="button" class="notch-btn active" data-notch="0">N</button>
+          <button id="btnP1" type="button" class="notch-btn power" data-notch="1">P1</button>
+          <button id="btnP2" type="button" class="notch-btn power" data-notch="2">P2</button>
+          <button id="btnP3" type="button" class="notch-btn power" data-notch="3">P3</button>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="Cab telemetry">
+        <div class="card telemetry-card">
+          <div class="stat-grid">
+            <div class="stat-cell">
+              <span class="stat-label" data-text="station">Station</span>
+              <output id="stationVal" class="stat-num num" dir="ltr">1 / 3</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="best">Best</span>
+              <output id="bestVal" class="stat-num num" dir="ltr">0</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="remain">To Mark</span>
+              <output id="remainVal" class="stat-num num" dir="ltr">240.0m</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="speed">Speed</span>
+              <output id="speedVal" class="stat-num num" dir="ltr">50 km/h</output>
+            </div>
+          </div>
+          <div class="slope-row">
+            <span data-text="slope">Grade</span>
+            <strong id="slopeVal" class="num" dir="ltr">0%</strong>
+          </div>
+        </div>
+
+        <div class="card log-card">
+          <div class="log-head"><span data-text="stopLog">Station Log</span></div>
+          <ul id="stopList" class="stop-list"></ul>
+          <p id="stopEmpty" class="stop-empty" data-text="noStopsYet">Stop within ±0.5m for Grade S.</p>
+        </div>
+
+        <div class="card action-card">
+          <button id="restartBtn" type="button" class="secondary-btn" data-text="restart">Restart</button>
+          <button id="share" type="button" class="share-btn" data-text="shareChallenge">Share</button>
+        </div>
+
+        <div class="card info-card">
+          <p class="desk-keys" data-text="deskKeys">← / → Brake / Power · Space Coast (N) · R Restart</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
   <dialog aria-labelledby="guide">
-    <form method="dialog">
+    <form method="dialog" class="dialog-head">
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
@@ -108,7 +356,14 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere }
       <label for="language" data-text="language">Language</label>
       <select id="language" aria-label="Language"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+    <div class="how-to">
+      <h3 data-text="howToTitle">How to play</h3>
+      <ul>
+        <li data-text="ruleLever">Use the 7-notch lever (B3–B1 Brake, N Coast, P1–P3 Power) to stop the train cleanly on the 0.0m platform mark.</li>
+        <li data-text="ruleGrade">Watch the track slope and speed limit — stopping within ±0.5m earns Grade S (1000 pts).</li>
+        <li data-text="ruleLine">Complete all 3 stations in sequence to record your combined precision score and total error.</li>
+      </ul>
+    </div>
     <p data-text="fixedVersion"></p>
     <footer>
       <p data-text="author"></p>
@@ -797,6 +1052,445 @@ const messages = {
   }
 };
 
+const gameMessages = {
+  "en": {
+    "appTitle": "Last Train",
+    "station": "Station",
+    "remain": "To Mark",
+    "speed": "Speed",
+    "best": "Best",
+    "slope": "Grade",
+    "score": "Score",
+    "totalErr": "Total Error",
+    "stopped": "Stopped",
+    "nextStation": "Next Station",
+    "lineComplete": "Line Complete",
+    "newBest": "New Best",
+    "stopLog": "Station Log",
+    "noStopsYet": "Stop within ±0.5m for Grade S.",
+    "restart": "Restart",
+    "playAgain": "Play Again",
+    "shareChallenge": "Share",
+    "deskKeys": "← / → Brake / Power · Space Coast (N) · R Restart",
+    "howToTitle": "How to play",
+    "ruleLever": "Use the 7-notch lever (B3–B1 Brake, N Coast, P1–P3 Power) to stop the train cleanly on the 0.0m platform mark.",
+    "ruleGrade": "Watch the track slope and speed limit — stopping within ±0.5m earns Grade S (1000 pts).",
+    "ruleLine": "Complete all 3 stations in sequence to record your combined precision score and total error."
+  },
+  "zh-TW": {
+    "appTitle": "精準停車",
+    "station": "車站",
+    "remain": "距停車線",
+    "speed": "時速",
+    "best": "最佳",
+    "slope": "坡度",
+    "score": "分數",
+    "totalErr": "總誤差",
+    "stopped": "已停車",
+    "nextStation": "前往下一站",
+    "lineComplete": "全線終點",
+    "newBest": "新紀錄",
+    "stopLog": "停靠紀錄",
+    "noStopsYet": "誤差 ±0.5m 內即可獲 S 評價。",
+    "restart": "重來",
+    "playAgain": "再跑一趟",
+    "shareChallenge": "分享戰績",
+    "deskKeys": "← / → 煞車／加速 · 空白鍵 滑行 (N) · R 重來",
+    "howToTitle": "玩法說明",
+    "ruleLever": "操作 7 段推桿（B3–B1 煞車、N 滑行、P1–P3 加速），讓列車精準停在 0.0m 停車標線。",
+    "ruleGrade": "留意路線坡度與速限；誤差 ±0.5m 內可獲 S 級 1000 分，超速會扣分。",
+    "ruleLine": "連續完成 3 座車站，結算總分與累積總誤差。"
+  },
+  "zh-CN": {
+    "appTitle": "精准停车",
+    "station": "车站",
+    "remain": "距停车线",
+    "speed": "时速",
+    "best": "最佳",
+    "slope": "坡度",
+    "score": "分数",
+    "totalErr": "总误差",
+    "stopped": "已停车",
+    "nextStation": "前往下一站",
+    "lineComplete": "全线终点",
+    "newBest": "新纪录",
+    "stopLog": "停靠记录",
+    "noStopsYet": "误差 ±0.5m 内即可获 S 评价。",
+    "restart": "重来",
+    "playAgain": "再跑一趟",
+    "shareChallenge": "分享战绩",
+    "deskKeys": "← / → 刹车／加速 · 空格 滑行 (N) · R 重来",
+    "howToTitle": "玩法说明",
+    "ruleLever": "操作 7 段推杆（B3–B1 刹车、N 滑行、P1–P3 加速），让列车精准停在 0.0m 停车标线。",
+    "ruleGrade": "留意路线坡度与限速；误差 ±0.5m 内可获 S 级 1000 分，超速会扣分。",
+    "ruleLine": "连续完成 3 座车站，结算总分与累计总误差。"
+  },
+  "ja": {
+    "appTitle": "ラストトレイン",
+    "station": "駅",
+    "remain": "残り距離",
+    "speed": "速度",
+    "best": "ベスト",
+    "slope": "勾配",
+    "score": "スコア",
+    "totalErr": "合計誤差",
+    "stopped": "停車完了",
+    "nextStation": "次の駅へ",
+    "lineComplete": "全線完走",
+    "newBest": "新記録",
+    "stopLog": "停車記録",
+    "noStopsYet": "±0.5m以内でS評価。",
+    "restart": "リスタート",
+    "playAgain": "もう一度",
+    "shareChallenge": "共有",
+    "deskKeys": "← / → ブレーキ・力行 · Space 惰行(N) · R リスタート",
+    "howToTitle": "遊び方",
+    "ruleLever": "7段マスコン（B3〜P3）を操作して0.0m停止位置へぴったり停車させましょう。",
+    "ruleGrade": "勾配と制限速度に注意。±0.5m以内でS評価（1000点）を獲得できます。",
+    "ruleLine": "3駅連続で停車し、合計スコアと合計誤差を競います。"
+  },
+  "ko": {
+    "appTitle": "라스트 트레인",
+    "station": "역",
+    "remain": "남은 거리",
+    "speed": "속도",
+    "best": "최고",
+    "slope": "경사",
+    "score": "점수",
+    "totalErr": "총 오차",
+    "stopped": "정차 완료",
+    "nextStation": "다음 역",
+    "lineComplete": "전 구간 완주",
+    "newBest": "신기록",
+    "stopLog": "정차 기록",
+    "noStopsYet": "±0.5m 이내 정차 시 S 등급!",
+    "restart": "다시 시작",
+    "playAgain": "다시 플레이",
+    "shareChallenge": "공유",
+    "deskKeys": "← / → 제동/가속 · Space 타행(N) · R 다시 시작",
+    "howToTitle": "플레이 방법",
+    "ruleLever": "7단 레버(B3–B1 제동, N 타행, P1–P3 가속)로 0.0m 정지선에 정확히 세우세요.",
+    "ruleGrade": "경사와 제한 속도를 살피며 ±0.5m 이내에 정차하면 S 등급(1000점)입니다.",
+    "ruleLine": "3개 역을 연속 완주해 총점과 누적 오차를 기록합니다."
+  },
+  "es": {
+    "appTitle": "Last Train",
+    "station": "Estación",
+    "remain": "A la marca",
+    "speed": "Velocidad",
+    "best": "Mejor",
+    "slope": "Pendiente",
+    "score": "Puntos",
+    "totalErr": "Error total",
+    "stopped": "Detenido",
+    "nextStation": "Siguiente estación",
+    "lineComplete": "Línea completada",
+    "newBest": "Nuevo récord",
+    "stopLog": "Registro",
+    "noStopsYet": "Detente dentro de ±0.5m para rango S.",
+    "restart": "Reiniciar",
+    "playAgain": "Jugar de nuevo",
+    "shareChallenge": "Compartir",
+    "deskKeys": "← / → Freno / Potencia · Espacio Neutro (N) · R Reiniciar",
+    "howToTitle": "Cómo jugar",
+    "ruleLever": "Usa la palanca de 7 posiciones (B3–P3) para detener el tren justo en la marca 0.0m.",
+    "ruleGrade": "Controla la pendiente y el límite de velocidad; ±0.5m otorga rango S (1000 pts).",
+    "ruleLine": "Completa las 3 estaciones para sumar tu puntuación y error total."
+  },
+  "pt": {
+    "appTitle": "Last Train",
+    "station": "Estação",
+    "remain": "Até marca",
+    "speed": "Velocidade",
+    "best": "Melhor",
+    "slope": "Inclinação",
+    "score": "Pontos",
+    "totalErr": "Erro total",
+    "stopped": "Parado",
+    "nextStation": "Próxima estação",
+    "lineComplete": "Linha concluída",
+    "newBest": "Novo recorde",
+    "stopLog": "Registro",
+    "noStopsYet": "Pare dentro de ±0.5m para nota S.",
+    "restart": "Reiniciar",
+    "playAgain": "Jogar novamente",
+    "shareChallenge": "Compartilhar",
+    "deskKeys": "← / → Freio / Potência · Espaço Neutro (N) · R Reiniciar",
+    "howToTitle": "Como jogar",
+    "ruleLever": "Use a alavanca de 7 posições (B3–P3) para parar exatamente na marca 0.0m.",
+    "ruleGrade": "Observe a inclinação e o limite de velocidade; ±0.5m rende nota S (1000 pts).",
+    "ruleLine": "Complete as 3 estações seguidas para registrar sua precisão."
+  },
+  "fr": {
+    "appTitle": "Last Train",
+    "station": "Gare",
+    "remain": "Distance",
+    "speed": "Vitesse",
+    "best": "Record",
+    "slope": "Pente",
+    "score": "Score",
+    "totalErr": "Erreur tot.",
+    "stopped": "Arrêté",
+    "nextStation": "Gare suivante",
+    "lineComplete": "Ligne terminée",
+    "newBest": "Nouveau record",
+    "stopLog": "Journal",
+    "noStopsYet": "Arrêt sous ±0.5m pour le rang S.",
+    "restart": "Recommencer",
+    "playAgain": "Rejouer",
+    "shareChallenge": "Partager",
+    "deskKeys": "← / → Frein / Traction · Espace Neutre (N) · R Recommencer",
+    "howToTitle": "Règles du jeu",
+    "ruleLever": "Réglez le levier à 7 crans (B3–P3) pour vous arrêter exactement sur le repère 0.0m.",
+    "ruleGrade": "Surveillez la pente et la limite de vitesse ; ±0.5m donne le rang S (1000 pts).",
+    "ruleLine": "Enchaînez les 3 gares pour mesurer votre précision globale."
+  },
+  "de": {
+    "appTitle": "Last Train",
+    "station": "Bahnhof",
+    "remain": "Bis Halt",
+    "speed": "Tempo",
+    "best": "Rekord",
+    "slope": "Steigung",
+    "score": "Punkte",
+    "totalErr": "Gesamtfehler",
+    "stopped": "Angehalten",
+    "nextStation": "Nächster Halt",
+    "lineComplete": "Strecke beendet",
+    "newBest": "Neuer Rekord",
+    "stopLog": "Halteliste",
+    "noStopsYet": "Innerhalb ±0.5m für Rang S.",
+    "restart": "Neustart",
+    "playAgain": "Nochmal",
+    "shareChallenge": "Teilen",
+    "deskKeys": "← / → Bremse / Fahrt · Leertaste Rollen (N) · R Neustart",
+    "howToTitle": "Spielanleitung",
+    "ruleLever": "Steuere den 7-Stufen-Hebel (B3–P3), um exakt an der 0.0m-Marke anzuhalten.",
+    "ruleGrade": "Achte auf Steigung und Tempolimit; ±0.5m bringt Rang S (1000 Punkte).",
+    "ruleLine": "Fahre alle 3 Bahnhöfe hintereinander für deine Gesamtwertung."
+  },
+  "it": {
+    "appTitle": "Last Train",
+    "station": "Stazione",
+    "remain": "Alla linea",
+    "speed": "Velocità",
+    "best": "Record",
+    "slope": "Pendenza",
+    "score": "Punti",
+    "totalErr": "Errore tot.",
+    "stopped": "Fermato",
+    "nextStation": "Prossima stazione",
+    "lineComplete": "Linea completata",
+    "newBest": "Nuovo record",
+    "stopLog": "Registro",
+    "noStopsYet": "Fermati entro ±0.5m per grado S.",
+    "restart": "Ricomincia",
+    "playAgain": "Rigioca",
+    "shareChallenge": "Condividi",
+    "deskKeys": "← / → Freno / Trazione · Spazio Folle (N) · R Ricomincia",
+    "howToTitle": "Come giocare",
+    "ruleLever": "Usa la leva a 7 tacche (B3–P3) per fermare il treno esattamente sulla linea 0.0m.",
+    "ruleGrade": "Controlla pendenza e limite; entro ±0.5m ottieni grado S (1000 punti).",
+    "ruleLine": "Completa tutte e 3 le stazioni per il punteggio combinato."
+  },
+  "ru": {
+    "appTitle": "Last Train",
+    "station": "Станция",
+    "remain": "До знака",
+    "speed": "Скорость",
+    "best": "Рекорд",
+    "slope": "Уклон",
+    "score": "Счёт",
+    "totalErr": "Сумм. ошибка",
+    "stopped": "Остановка",
+    "nextStation": "След. станция",
+    "lineComplete": "Линия пройдена",
+    "newBest": "Новый рекорд",
+    "stopLog": "Журнал",
+    "noStopsYet": "Точность ±0.5 м даёт ранг S.",
+    "restart": "Заново",
+    "playAgain": "Ещё раз",
+    "shareChallenge": "Поделиться",
+    "deskKeys": "← / → Тормоз / Тяга · Пробел Выбег (N) · R Заново",
+    "howToTitle": "Как играть",
+    "ruleLever": "Управляйте 7-позиционным рычагом (B3–P3), чтобы остановиться ровно у отметки 0.0 м.",
+    "ruleGrade": "Учитывайте уклон и лимит скорости; ошибка в пределах ±0.5 м даёт ранг S.",
+    "ruleLine": "Пройдите 3 станции подряд и зафиксируйте суммарную точность."
+  },
+  "tr": {
+    "appTitle": "Last Train",
+    "station": "İstasyon",
+    "remain": "Mesafe",
+    "speed": "Hız",
+    "best": "En İyi",
+    "slope": "Eğim",
+    "score": "Puan",
+    "totalErr": "Top. Hata",
+    "stopped": "Durdu",
+    "nextStation": "Sonraki İstasyon",
+    "lineComplete": "Hat Tamamlandı",
+    "newBest": "Yeni Rekor",
+    "stopLog": "Durak Kaydı",
+    "noStopsYet": "S notu için ±0.5m içinde dur.",
+    "restart": "Yeniden",
+    "playAgain": "Tekrar Oyna",
+    "shareChallenge": "Paylaş",
+    "deskKeys": "← / → Fren / Güç · Boşluk Boş (N) · R Yeniden",
+    "howToTitle": "Nasıl oynanır",
+    "ruleLever": "7 kademeli kolla (B3–P3) treni tam 0.0m işaretinde durdur.",
+    "ruleGrade": "Eğime ve hız sınırına dikkat et; ±0.5m içinde S notu (1000 puan) alırsın.",
+    "ruleLine": "3 istasyonu tamamlayarak toplam hassasiyet puanını kaydet."
+  },
+  "ar": {
+    "appTitle": "Last Train",
+    "station": "المحطة",
+    "remain": "المسافة",
+    "speed": "السرعة",
+    "best": "الأفضل",
+    "slope": "الميل",
+    "score": "النقاط",
+    "totalErr": "إجمالي الخطأ",
+    "stopped": "توقّف القطار",
+    "nextStation": "المحطة التالية",
+    "lineComplete": "اكتمل الخط",
+    "newBest": "رقم جديد",
+    "stopLog": "سجل التوقف",
+    "noStopsYet": "توقف ضمن ±0.5م للحصول على درجة S.",
+    "restart": "إعادة",
+    "playAgain": "العب مجددًا",
+    "shareChallenge": "مشاركة",
+    "deskKeys": "← / → فرامل / دفع · مسافة انسياب (N) · R إعادة",
+    "howToTitle": "طريقة اللعب",
+    "ruleLever": "استخدم الذراع ذا 7 درجات (B3–P3) لإيقاف القطار بدقة عند علامة 0.0م.",
+    "ruleGrade": "انتبه لميل المسار وحد السرعة؛ التوقف ضمن ±0.5م يمنح درجة S.",
+    "ruleLine": "أكمل المحطات الثلاث لتسجيل مجموع نقاط الدقة."
+  },
+  "hi": {
+    "appTitle": "Last Train",
+    "station": "स्टेशन",
+    "remain": "दूरी",
+    "speed": "गति",
+    "best": "सर्वश्रेष्ठ",
+    "slope": "ढलान",
+    "score": "स्कोर",
+    "totalErr": "कुल त्रुटि",
+    "stopped": "रुका",
+    "nextStation": "अगला स्टेशन",
+    "lineComplete": "लाइन पूरी",
+    "newBest": "नया रिकॉर्ड",
+    "stopLog": "स्टेशन लॉग",
+    "noStopsYet": "ग्रेड S के लिए ±0.5m के भीतर रुकें।",
+    "restart": "फिर शुरू",
+    "playAgain": "फिर खेलें",
+    "shareChallenge": "साझा करें",
+    "deskKeys": "← / → ब्रेक / पावर · Space कोस्ट (N) · R फिर शुरू",
+    "howToTitle": "कैसे खेलें",
+    "ruleLever": "7-नॉच लीवर (B3–P3) से ट्रेन को ठीक 0.0m निशान पर रोकें।",
+    "ruleGrade": "ढलान और गति सीमा देखें; ±0.5m के अंदर रुकने पर ग्रेड S (1000 अंक) मिलता है।",
+    "ruleLine": "कुल सटीकता स्कोर के लिए तीनों स्टेशन पूरे करें।"
+  },
+  "bn": {
+    "appTitle": "Last Train",
+    "station": "স্টেশন",
+    "remain": "দূরত্ব",
+    "speed": "গতি",
+    "best": "সেরা",
+    "slope": "ঢাল",
+    "score": "স্কোর",
+    "totalErr": "মোট ত্রুটি",
+    "stopped": "থেমেছে",
+    "nextStation": "পরবর্তী স্টেশন",
+    "lineComplete": "লাইন সম্পন্ন",
+    "newBest": "নতুন রেকর্ড",
+    "stopLog": "স্টেশন লগ",
+    "noStopsYet": "গ্রেড S পেতে ±0.5m এর মধ্যে থামুন।",
+    "restart": "আবার শুরু",
+    "playAgain": "আবার খেলুন",
+    "shareChallenge": "শেয়ার",
+    "deskKeys": "← / → ব্রেক / পাওয়ার · Space কোস্ট (N) · R আবার শুরু",
+    "howToTitle": "খেলার নিয়ম",
+    "ruleLever": "৭-ধাপের লিভার (B3–P3) দিয়ে ট্রেনটিকে ঠিক 0.0m চিহ্নে থামান।",
+    "ruleGrade": "ঢাল ও গতিসীমা খেয়াল রাখুন; ±0.5m এর মধ্যে থামলে গ্রেড S (1000 পয়েন্ট)।",
+    "ruleLine": "সম্মিলিত স্কোর পেতে পরপর ৩টি স্টেশন সম্পন্ন করুন।"
+  },
+  "id": {
+    "appTitle": "Last Train",
+    "station": "Stasiun",
+    "remain": "Ke Garis",
+    "speed": "Kecepatan",
+    "best": "Terbaik",
+    "slope": "Kemiringan",
+    "score": "Skor",
+    "totalErr": "Total Galat",
+    "stopped": "Berhenti",
+    "nextStation": "Stasiun Berikut",
+    "lineComplete": "Jalur Selesai",
+    "newBest": "Rekor Baru",
+    "stopLog": "Catatan Stasiun",
+    "noStopsYet": "Berhenti dalam ±0.5m untuk nilai S.",
+    "restart": "Ulang",
+    "playAgain": "Main Lagi",
+    "shareChallenge": "Bagikan",
+    "deskKeys": "← / → Rem / Daya · Spasi Netral (N) · R Ulang",
+    "howToTitle": "Cara bermain",
+    "ruleLever": "Atur tuas 7 tingkat (B3–P3) untuk menghentikan kereta tepat di garis 0.0m.",
+    "ruleGrade": "Perhatikan kemiringan dan batas kecepatan; ±0.5m mendapat nilai S (1000 poin).",
+    "ruleLine": "Selesaikan 3 stasiun berurutan untuk skor presisi gabungan."
+  },
+  "vi": {
+    "appTitle": "Last Train",
+    "station": "Ga",
+    "remain": "Còn lại",
+    "speed": "Tốc độ",
+    "best": "Tốt nhất",
+    "slope": "Độ dốc",
+    "score": "Điểm",
+    "totalErr": "Tổng sai số",
+    "stopped": "Đã dừng",
+    "nextStation": "Ga tiếp theo",
+    "lineComplete": "Hoàn tất tuyến",
+    "newBest": "Kỷ lục mới",
+    "stopLog": "Nhật ký ga",
+    "noStopsYet": "Dừng trong ±0.5m để đạt hạng S.",
+    "restart": "Chơi lại",
+    "playAgain": "Chơi lại",
+    "shareChallenge": "Chia sẻ",
+    "deskKeys": "← / → Phanh / Ga · Space Trôi (N) · R Chơi lại",
+    "howToTitle": "Cách chơi",
+    "ruleLever": "Dùng cần gạt 7 nấc (B3–P3) để dừng tàu chuẩn xác tại vạch 0.0m.",
+    "ruleGrade": "Quan sát độ dốc và giới hạn tốc độ; dừng trong ±0.5m đạt hạng S (1000 điểm).",
+    "ruleLine": "Hoàn thành cả 3 ga để tổng kết điểm chính xác và tổng sai số."
+  },
+  "th": {
+    "appTitle": "Last Train",
+    "station": "สถานี",
+    "remain": "ระยะเหลือ",
+    "speed": "ความเร็ว",
+    "best": "ดีที่สุด",
+    "slope": "ความชัน",
+    "score": "คะแนน",
+    "totalErr": "คลาดเคลื่อนรวม",
+    "stopped": "จอดแล้ว",
+    "nextStation": "สถานีถัดไป",
+    "lineComplete": "ครบทุกสถานี",
+    "newBest": "สถิติใหม่",
+    "stopLog": "บันทึกการจอด",
+    "noStopsYet": "จอดภายใน ±0.5m เพื่อรับเกรด S",
+    "restart": "เริ่มใหม่",
+    "playAgain": "เล่นอีกครั้ง",
+    "shareChallenge": "แชร์",
+    "deskKeys": "← / → เบรก / เร่ง · Space ปล่อยไหล (N) · R เริ่มใหม่",
+    "howToTitle": "วิธีเล่น",
+    "ruleLever": "ใช้คันโยก 7 ระดับ (B3–P3) เพื่อจอดรถไฟให้ตรงเส้น 0.0m พอดี",
+    "ruleGrade": "ระวังความชันและจำกัดความเร็ว จอดภายใน ±0.5m รับเกรด S (1000 คะแนน)",
+    "ruleLine": "จอดให้ครบทั้ง 3 สถานีเพื่อสรุปคะแนนความแม่นยำรวม"
+  }
+};
+
+for (const [lang, extra] of Object.entries(gameMessages)) {
+  if (messages[lang]) Object.assign(messages[lang], extra);
+}
+
 function matchLanguage(tag) {
   if (!tag) return;
   const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
@@ -818,90 +1512,415 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
 <script>
 'use strict';
 
-const el = id => document.getElementById(id);
-const storageKey = 'last-train.language';
-const language = el('language');
-const dialog = document.querySelector('dialog');
-const toast = el('toast');
-let toastTimer = 0;
-function showToast(message, durationMs = 1800) {
-  if (!toast) return;
-  clearTimeout(toastTimer);
-  toast.textContent = String(message ?? '');
-  if (typeof toast.showPopover === 'function') {
-    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
-    try { toast.showPopover(); } catch {}
-  }
-  toast.classList.add('show');
-  toastTimer = setTimeout(() => {
-    toast.classList.remove('show');
-    if (typeof toast.hidePopover === 'function') {
-      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
-    }
-  }, durationMs);
-}
-let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
-try { choice ||= matchLanguage(localStorage.getItem(storageKey)); } catch {}
-el('version').textContent = RELEASE;
-language.add(new Option('', 'auto'));
-for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name,code));
+(function (root) {
+  const FIXED_DT = 1 / 60;
+  // 3-station line: each station has distance (meters) and slope (m/s^2 gravity effect)
+  const STATIONS = [
+    { name: '01', dist: 240, slope: 0.0, limitSpeed: 28 },
+    { name: '02', dist: 340, slope: 0.6, limitSpeed: 32 },
+    { name: '03', dist: 420, slope: -0.7, limitSpeed: 34 }
+  ];
+  // Throttle notch: -3 (full brake) .. 0 (coast) .. +3 (full power)
+  const MIN_NOTCH = -3;
+  const MAX_NOTCH = 3;
 
-function translate() {
-  const code = choice || detectLanguage(navigator.languages, navigator.language);
-  const t = messages[code];
-  document.documentElement.lang = code;
-  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
-  language.options[0].textContent = t.auto;
-  language.value = choice || 'auto';
-  for (const id of ['language','help','close']) el(id).setAttribute('aria-label',t[id]);
-  for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
-  const moreApps = el('moreApps');
-  if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
-  const fb = el('feedback');
-  if (fb) {
-    const ver = typeof RELEASE === 'string' ? RELEASE : '';
-    const params = new URLSearchParams({ app: 'last-train', v: ver, lang: code });
-    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  function createInitialState() {
+    return {
+      status: 'playing', // 'playing' | 'stationResult' | 'summary'
+      stationIdx: 0,
+      targetDist: STATIONS[0].dist,
+      slope: STATIONS[0].slope,
+      limitSpeed: STATIONS[0].limitSpeed,
+      pos: 0,         // meters traveled
+      speed: 14,      // m/s initial approach speed
+      notch: 0,       // -3..+3
+      elapsed: 0,
+      overSpeedSec: 0,
+      results: [],    // { station, errorM, grade, score }
+      totalScore: 0,
+      totalAbsError: 0,
+      events: []
+    };
   }
-}
-language.onchange = () => {
-  choice = matchLanguage(language.value);
-  try {
-    if (choice) localStorage.setItem(storageKey, choice);
-    else localStorage.removeItem(storageKey);
-  } catch {}
-  if (location.protocol !== 'file:') {
-    const url = new URL(location.href);
-    url.searchParams.delete('lang');
-    history.replaceState(null,'',url);
+
+  function loadStation(state, idx) {
+    const st = STATIONS[idx];
+    state.stationIdx = idx;
+    state.targetDist = st.dist;
+    state.slope = st.slope;
+    state.limitSpeed = st.limitSpeed;
+    state.pos = 0;
+    state.speed = 14 + idx * 2;
+    state.notch = 0;
+    state.elapsed = 0;
+    state.overSpeedSec = 0;
+    state.status = 'playing';
   }
-  translate();
-};
-window.addEventListener('languagechange',()=>{ if (!choice) translate(); });
-el('help').onclick = () => dialog.showModal();
-const shareBtn = el('share');
-if (shareBtn) {
-  // For result/interactive apps, move #share to the main page and include a readable summary (R053/R102).
-  shareBtn.onclick = async () => {
-    const code = choice || detectLanguage(navigator.languages, navigator.language);
-    const t = messages[code];
-    const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
-    const title = document.title;
-    const summary = url ? `${title} — ${url}` : title;
-    if (typeof navigator.share === 'function') {
-      try {
-        await navigator.share(url ? { title, text: title, url } : { title, text: title });
-        return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
+
+  function setNotch(state, n) {
+    if (state.status !== 'playing') return false;
+    const clamped = Math.max(MIN_NOTCH, Math.min(MAX_NOTCH, Math.round(n)));
+    if (clamped === state.notch) return false;
+    state.notch = clamped;
+    state.events.push({ type: 'notch', notch: clamped });
+    return true;
+  }
+
+  function evaluateStop(errorM, overSpeedSec) {
+    const absErr = Math.abs(errorM);
+    let grade = 'C';
+    let score = 0;
+    if (absErr <= 0.5) { grade = 'S'; score = 1000; }
+    else if (absErr <= 1.5) { grade = 'A'; score = 850 - Math.round((absErr - 0.5) * 100); }
+    else if (absErr <= 4.0) { grade = 'B'; score = 700 - Math.round((absErr - 1.5) * 80); }
+    else if (absErr <= 12.0) { grade = 'C'; score = Math.max(100, 450 - Math.round((absErr - 4.0) * 40)); }
+    else { grade = 'D'; score = 0; }
+    const penalty = Math.min(200, Math.round(overSpeedSec * 40));
+    score = Math.max(0, score - penalty);
+    return { grade, score };
+  }
+
+  function stepFixed(state, dt = FIXED_DT) {
+    state.events = [];
+    if (state.status !== 'playing') return state;
+
+    state.elapsed += dt;
+    // Acceleration model (m/s^2): power notches +1..+3, brake notches -1..-3, gentle rolling resistance
+    const powerAccel = state.notch > 0 ? state.notch * 1.45 : 0;
+    const brakeDecel = state.notch < 0 ? state.notch * 2.15 : 0;
+    const drag = state.speed > 0 ? -0.06 - 0.004 * state.speed : 0;
+    const accel = powerAccel + brakeDecel + state.slope + drag;
+
+    state.speed = Math.max(0, state.speed + accel * dt);
+    if (state.speed > state.limitSpeed) state.overSpeedSec += dt;
+    state.pos += state.speed * dt;
+
+    // Stopped or overshot past +35m emergency stop
+    const err = state.pos - state.targetDist;
+    const overshotFar = err >= 35;
+    const stoppedNear = state.speed <= 0.02 && state.pos > 20;
+
+    if (stoppedNear || overshotFar) {
+      state.speed = 0;
+      const finalErr = overshotFar ? 35 : Math.round(err * 10) / 10;
+      const { grade, score } = evaluateStop(finalErr, state.overSpeedSec);
+      const entry = {
+        station: STATIONS[state.stationIdx].name,
+        errorM: finalErr,
+        grade,
+        score
+      };
+      state.results.push(entry);
+      state.totalScore += score;
+      state.totalAbsError = Math.round((state.totalAbsError + Math.abs(finalErr)) * 10) / 10;
+      if (state.stationIdx + 1 >= STATIONS.length) {
+        state.status = 'summary';
+        state.events.push({ type: 'summary', entry });
+      } else {
+        state.status = 'stationResult';
+        state.events.push({ type: 'stop', entry });
       }
     }
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+
+    return state;
+  }
+
+  function advanceStation(state) {
+    if (state.status !== 'stationResult') return false;
+    loadStation(state, state.stationIdx + 1);
+    return true;
+  }
+
+  const api = {
+    FIXED_DT,
+    STATIONS,
+    MIN_NOTCH,
+    MAX_NOTCH,
+    createInitialState,
+    setNotch,
+    evaluateStop,
+    stepFixed,
+    advanceStation
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.LastTrainEngine = api;
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script>
+<script>
+'use strict';
+
+(function (root) {
+  let ctx = null;
+  let muted = false;
+
+  function ensureContext() {
+    if (muted) return null;
+    if (!ctx && typeof AudioContext !== 'undefined') {
+      try { ctx = new AudioContext(); } catch { return null; }
+    }
+    if (ctx && ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+    return ctx;
+  }
+
+  function tone(freq, dur, type = 'triangle', gainVal = 0.08, endFreq = null, delay = 0) {
+    const ac = ensureContext();
+    if (!ac) return;
+    const now = ac.currentTime + delay;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + dur);
+    gain.gain.setValueAtTime(gainVal, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.01);
+  }
+
+  const api = {
+    setMuted(val) { muted = Boolean(val); },
+    notch(n) { tone(260 + (n + 3) * 45, 0.045, 'square', 0.06); },
+    stopGood() {
+      tone(523, 0.09, 'triangle', 0.08, null, 0);
+      tone(659, 0.09, 'triangle', 0.08, null, 0.09);
+      tone(784, 0.14, 'triangle', 0.08, null, 0.18);
+    },
+    stopMiss() { tone(200, 0.22, 'sawtooth', 0.08, 110); },
+    release() {
+      if (!ctx) return;
       try {
-        await navigator.clipboard.writeText(summary);
-        showToast(t.shareCopied);
-        return;
+        if (typeof ctx.close === 'function') ctx.close().catch(() => {});
+        else if (typeof ctx.suspend === 'function') ctx.suspend().catch(() => {});
       } catch {}
+      ctx = null;
+    }
+  };
+
+  if (typeof root.addEventListener === 'function') {
+    root.addEventListener('pagehide', () => api.release());
+  }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.LastTrainAudio = api;
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script>
+<script>
+'use strict';
+
+(() => {
+  const Engine = globalThis.LastTrainEngine;
+  const AudioFx = globalThis.LastTrainAudio;
+  const el = id => document.getElementById(id);
+
+  const STORAGE = {
+    lang: 'last-train.language',
+    theme: 'last-train.theme',
+    muted: 'last-train.muted',
+    best: 'last-train.best'
+  };
+
+  const language = el('language');
+  const dialog = document.querySelector('dialog');
+  const toast = el('toast');
+  let toastTimer = 0;
+
+  function showToast(message, durationMs = 1800) {
+    if (!toast) return;
+    clearTimeout(toastTimer);
+    toast.textContent = String(message ?? '');
+    if (typeof toast.showPopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+      try { toast.showPopover(); } catch {}
+    }
+    toast.classList.add('show');
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+      if (typeof toast.hidePopover === 'function') {
+        try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+      }
+    }, durationMs);
+  }
+
+  let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+  try { choice ||= matchLanguage(localStorage.getItem(STORAGE.lang)); } catch {}
+  el('version').textContent = RELEASE;
+  language.add(new Option('', 'auto'));
+  for (const [code, text] of Object.entries(messages)) {
+    language.add(new Option(text.name, code));
+  }
+
+  function currentT() {
+    const code = choice || detectLanguage(navigator.languages, navigator.language);
+    return { code, t: messages[code] || messages.en };
+  }
+  function readStore(key, fallback = '') {
+    try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch { return fallback; }
+  }
+  function writeStore(key, val) { try { localStorage.setItem(key, String(val)); } catch {} }
+
+  let theme = readStore(STORAGE.theme, 'geo') === 'lcd' ? 'lcd' : 'geo';
+  let muted = readStore(STORAGE.muted, '0') === '1';
+  AudioFx.setMuted(muted);
+
+  function getBest() { return parseInt(readStore(STORAGE.best, '0'), 10) || 0; }
+  function saveBest(score) {
+    if (score > getBest()) { writeStore(STORAGE.best, score); return true; }
+    return false;
+  }
+
+  let state = Engine.createInitialState();
+  let isNewBest = false;
+
+  globalThis.webAppCanReload = () => state.status === 'summary' || state.pos < 10;
+
+  function applyTheme() {
+    document.body.dataset.theme = theme;
+    el('themeToggle').textContent = theme === 'lcd' ? 'LCD' : 'GEO';
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'lcd' ? '#d9dfc9' : '#f5f3ec');
+  }
+  function applyMuteUI() {
+    el('muteBtn').setAttribute('aria-pressed', String(muted));
+    el('iconSoundOn').hidden = muted;
+    el('iconSoundOff').hidden = !muted;
+  }
+
+  const notchBtns = [
+    el('btnB3'), el('btnB2'), el('btnB1'), el('btnN0'), el('btnP1'), el('btnP2'), el('btnP3')
+  ];
+
+  function renderStopLog() {
+    const listEl = el('stopList');
+    const emptyEl = el('stopEmpty');
+    listEl.textContent = '';
+    emptyEl.hidden = state.results.length > 0;
+    for (const r of state.results) {
+      const li = document.createElement('li');
+      const left = document.createElement('span');
+      left.textContent = `#${r.station} · ${r.grade}`;
+      const right = document.createElement('strong');
+      right.className = 'num';
+      right.dir = 'ltr';
+      const sign = r.errorM > 0 ? '+' : '';
+      right.textContent = `${sign}${r.errorM.toFixed(1)}m (${r.score})`;
+      li.append(left, right);
+      listEl.append(li);
+    }
+  }
+
+  function syncUI() {
+    const remain = state.targetDist - state.pos;
+    const kmh = Math.round(state.speed * 3.6);
+    const best = Math.max(state.totalScore, getBest());
+
+    el('stationVal').textContent = `${state.stationIdx + 1} / ${Engine.STATIONS.length}`;
+    el('bestVal').textContent = String(best);
+    el('remainVal').textContent = `${remain >= 0 ? '' : '+'}${Math.abs(remain).toFixed(1)}m`;
+    el('speedVal').textContent = `${kmh} km/h`;
+    const slopePct = Math.round(state.slope * 10);
+    el('slopeVal').textContent = slopePct === 0 ? '0%' : `${slopePct > 0 ? '+' : ''}${slopePct}%`;
+
+    el('mStationVal').textContent = `${state.stationIdx + 1}/${Engine.STATIONS.length}`;
+    el('mRemainVal').textContent = `${Math.round(remain)}m`;
+    el('mSpeedVal').textContent = `${kmh} km/h`;
+
+    for (const btn of notchBtns) {
+      const n = Number(btn.dataset.notch);
+      btn.classList.toggle('active', state.notch === n);
+      btn.setAttribute('aria-pressed', String(state.notch === n));
+      btn.disabled = state.status !== 'playing';
+    }
+
+    el('stageOverlay').hidden = state.status === 'playing';
+    el('panelStation').hidden = state.status !== 'stationResult';
+    el('panelSummary').hidden = state.status !== 'summary';
+
+    if (state.status === 'stationResult' && state.results.length) {
+      const last = state.results[state.results.length - 1];
+      el('stopGradeBadge').textContent = last.grade;
+      el('stopErrorVal').textContent = `${last.errorM > 0 ? '+' : ''}${last.errorM.toFixed(1)}m`;
+      el('stopScoreVal').textContent = String(last.score);
+    }
+    if (state.status === 'summary') {
+      el('newBestBadge').hidden = !isNewBest;
+      el('totalScoreVal').textContent = String(state.totalScore);
+      el('totalErrVal').textContent = `${state.totalAbsError.toFixed(1)}m`;
+    }
+    renderStopLog();
+  }
+
+  function translate() {
+    const { code, t } = currentT();
+    document.documentElement.lang = code;
+    document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+    document.title = t.appTitle || 'Last Train';
+    language.options[0].textContent = t.auto;
+    language.value = choice || 'auto';
+    for (const id of ['language', 'help', 'close']) {
+      if (el(id) && t[id]) el(id).setAttribute('aria-label', t[id]);
+    }
+    for (const node of document.querySelectorAll('[data-text]')) {
+      const key = node.dataset.text;
+      if (t[key] !== undefined) node.textContent = t[key];
+    }
+    const moreApps = el('moreApps');
+    if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
+    const fb = el('feedback');
+    if (fb) {
+      const ver = typeof RELEASE === 'string' ? RELEASE : '';
+      const params = new URLSearchParams({ app: 'last-train', v: ver, lang: code });
+      fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+    }
+    syncUI();
+  }
+
+  language.onchange = () => {
+    choice = matchLanguage(language.value);
+    try {
+      if (choice) localStorage.setItem(STORAGE.lang, choice);
+      else localStorage.removeItem(STORAGE.lang);
+    } catch {}
+    if (location.protocol !== 'file:') {
+      const url = new URL(location.href);
+      url.searchParams.delete('lang');
+      history.replaceState(null, '', url);
+    }
+    translate();
+  };
+  window.addEventListener('languagechange', () => { if (!choice) translate(); });
+
+  function selectNotch(n) {
+    if (Engine.setNotch(state, n)) {
+      AudioFx.notch(state.notch);
+      syncUI();
+    }
+  }
+
+  function resetLine() {
+    isNewBest = false;
+    state = Engine.createInitialState();
+    syncUI();
+  }
+
+  async function handleShare() {
+    const { t } = currentT();
+    let url = '';
+    if (/^https?:$/.test(location.protocol)) {
+      url = new URL(location.origin + location.pathname).toString();
+    }
+    const title = t.appTitle || 'Last Train';
+    const text = `${title} — ${state.totalScore} (${t.totalErr}: ${state.totalAbsError.toFixed(1)}m)`;
+    const summary = url ? `${text}\n${url}` : text;
+    if (typeof navigator.share === 'function') {
+      try { await navigator.share(url ? { title, text, url } : { title, text }); return; } catch (err) { if (err?.name === 'AbortError') return; }
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try { await navigator.clipboard.writeText(summary); showToast(t.shareCopied); return; } catch {}
     }
     try {
       const area = document.createElement('textarea');
@@ -914,20 +1933,169 @@ if (shareBtn) {
       const ok = document.execCommand('copy');
       area.remove();
       showToast(ok ? t.shareCopied : t.shareFailed);
-    } catch {
-      showToast(t.shareFailed);
-    }
-  };
-}
-translate();
+    } catch { showToast(t.shareFailed); }
+  }
 
-// Replace this demo with the actual tool.
-let count = 0;
-globalThis.webAppCanReload = () => count === 0;
-const show = n => { count = n; el('value').textContent = String(n); };
-el('add').onclick = () => show(count + 1);
-el('subtract').onclick = () => show(count - 1);
-el('reset').onclick = () => show(0);
+  for (const btn of notchBtns) {
+    btn.onclick = () => selectNotch(Number(btn.dataset.notch));
+  }
+
+  el('help').onclick = () => dialog.showModal();
+  el('themeToggle').onclick = () => { theme = theme === 'geo' ? 'lcd' : 'geo'; writeStore(STORAGE.theme, theme); applyTheme(); };
+  el('muteBtn').onclick = () => { muted = !muted; AudioFx.setMuted(muted); writeStore(STORAGE.muted, muted ? '1' : '0'); applyMuteUI(); };
+  el('nextStationBtn').onclick = () => { if (Engine.advanceStation(state)) syncUI(); };
+  el('restartBtn').onclick = () => resetLine();
+  el('retryBtn').onclick = () => resetLine();
+  el('share').onclick = () => handleShare();
+  el('overlayShareBtn').onclick = () => handleShare();
+
+  window.addEventListener('keydown', e => {
+    if (dialog.open) return;
+    if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); selectNotch(state.notch - 1); }
+    else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); selectNotch(state.notch + 1); }
+    else if (e.key === ' ') { e.preventDefault(); selectNotch(0); }
+    else if (e.key === 'Enter') {
+      if (state.status === 'stationResult') { e.preventDefault(); if (Engine.advanceStation(state)) syncUI(); }
+      else if (state.status === 'summary') { e.preventDefault(); resetLine(); }
+    } else if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey) { e.preventDefault(); resetLine(); }
+    else if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey) { el('muteBtn').click(); }
+  });
+
+  const canvas = el('track');
+  const ctx = canvas.getContext('2d');
+
+  function getPalette() {
+    if (theme === 'lcd') {
+      return { bg: '#b4c096', rail: '#43503d', plat: '#8d9b72', mark: '#1e271b', train: '#1e271b', win: '#b4c096', warn: '#1e271b', text: '#1e271b' };
+    }
+    return { bg: '#1c2023', rail: '#55605b', plat: '#2a332f', mark: '#49a078', train: '#f5f3ec', win: '#1c2023', warn: '#d9534f', text: '#f5f3ec' };
+  }
+
+  function render() {
+    const pal = getPalette();
+    const w = canvas.width, h = canvas.height;
+    ctx.fillStyle = pal.bg;
+    ctx.fillRect(0, 0, w, h);
+
+    const remain = state.targetDist - state.pos;
+    const kmh = Math.round(state.speed * 3.6);
+    const limitKmh = Math.round(state.limitSpeed * 3.6);
+    const overSpeed = state.speed > state.limitSpeed;
+
+    // Top instrument bar: remaining distance + speed bar
+    ctx.fillStyle = overSpeed ? pal.warn : pal.text;
+    ctx.font = '700 28px system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(`${remain >= 0 ? '' : '+'}${Math.abs(remain).toFixed(1)} m`, 18, 42);
+
+    ctx.textAlign = 'right';
+    ctx.fillText(`${kmh} km/h`, w - 18, 42);
+
+    // Speed gauge bar
+    ctx.fillStyle = pal.plat;
+    ctx.fillRect(18, 56, w - 36, 10);
+    const speedRatio = Math.min(1, state.speed / (state.limitSpeed * 1.2));
+    ctx.fillStyle = overSpeed ? pal.warn : pal.mark;
+    ctx.fillRect(18, 56, (w - 36) * speedRatio, 10);
+    // Speed limit tick
+    const limX = 18 + (w - 36) * (1 / 1.2);
+    ctx.fillStyle = pal.text;
+    ctx.fillRect(limX - 1, 52, 2, 18);
+
+    // Zoomed side-view track: train nose sits at x = 220; station mark scrolls in from right
+    const noseX = 220;
+    const pxPerMeter = remain < 50 ? 6.0 : 2.2;
+    const markX = noseX + remain * pxPerMeter;
+
+    // Platform zone around mark (±18m)
+    const platY = 182;
+    ctx.fillStyle = pal.plat;
+    ctx.fillRect(markX - 24 * pxPerMeter, platY - 12, 34 * pxPerMeter, 14);
+
+    // Track rail + moving sleepers
+    ctx.fillStyle = pal.rail;
+    ctx.fillRect(0, platY, w, 5);
+    const sleeperStep = 28;
+    const offset = (state.pos * 10) % sleeperStep;
+    for (let sx = -offset; sx < w + sleeperStep; sx += sleeperStep) {
+      ctx.fillRect(sx, platY + 5, 6, 6);
+    }
+
+    // Precision Stop Mark (0.0m) + ±1.5m zone
+    ctx.fillStyle = pal.mark;
+    ctx.fillRect(markX - 2, 118, 4, 68);
+    ctx.fillRect(markX - 10, 118, 20, 6);
+
+    // Minimalist train silhouette (nose at noseX)
+    const trainW = 148;
+    const trainH = 38;
+    const trainX = noseX - trainW;
+    const trainY = platY - trainH - 2;
+    ctx.fillStyle = pal.train;
+    ctx.fillRect(trainX, trainY, trainW, trainH);
+    ctx.fillStyle = pal.win;
+    for (let wx = trainX + 12; wx < noseX - 26; wx += 28) {
+      ctx.fillRect(wx, trainY + 8, 18, 14);
+    }
+    // Cab front window
+    ctx.fillRect(noseX - 16, trainY + 6, 12, 16);
+
+    // Bottom progress overview bar (0 .. targetDist)
+    const barX = 18, barY = h - 26, barW = w - 36;
+    ctx.fillStyle = pal.plat;
+    ctx.fillRect(barX, barY, barW, 8);
+    const prog = Math.max(0, Math.min(1, state.pos / state.targetDist));
+    ctx.fillStyle = pal.mark;
+    ctx.fillRect(barX, barY, barW * prog, 8);
+    ctx.fillStyle = pal.text;
+    ctx.font = '600 11px system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(`LIM ${limitKmh} km/h`, barX, barY - 6);
+    ctx.textAlign = 'right';
+    ctx.fillText(`ST ${state.stationIdx + 1}/${Engine.STATIONS.length}`, barX + barW, barY - 6);
+  }
+
+  let lastTime = performance.now();
+  let accumulator = 0;
+  let lastUiSync = 0;
+
+  function frame(now) {
+    const rawDt = Math.min(0.1, Math.max(0, (now - lastTime) / 1000));
+    lastTime = now;
+    accumulator += rawDt;
+
+    let changed = false;
+    while (accumulator >= Engine.FIXED_DT) {
+      Engine.stepFixed(state, Engine.FIXED_DT);
+      accumulator -= Engine.FIXED_DT;
+      for (const ev of state.events) {
+        if (ev.type === 'stop') {
+          if (ev.entry.grade === 'S' || ev.entry.grade === 'A') AudioFx.stopGood();
+          else AudioFx.stopMiss();
+          changed = true;
+        } else if (ev.type === 'summary') {
+          isNewBest = saveBest(state.totalScore);
+          if (ev.entry.grade === 'S' || ev.entry.grade === 'A') AudioFx.stopGood();
+          else AudioFx.stopMiss();
+          changed = true;
+        }
+      }
+    }
+
+    render();
+    if (changed || (state.status === 'playing' && now - lastUiSync >= 80)) {
+      syncUI();
+      lastUiSync = now;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  applyTheme();
+  applyMuteUI();
+  translate();
+  requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>

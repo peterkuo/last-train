@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="last-train — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Last Train — a minimalist retro precision train-stopping game with a 7-notch power/brake lever and 3-station total error score.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="last-train">
-  <meta property="og:description" content="last-train — a simple offline counter for phones, tablets and desktops.">
-  <title>last-train</title>
+  <meta property="og:title" content="Last Train">
+  <meta property="og:description" content="Control throttle, coast, and brake to stop right on the 0.0m station mark across 3 routes with slopes. GEO & LCD themes.">
+  <title>Last Train</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -17,28 +17,138 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./engine.js"></script>
+  <script defer src="./audio.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
   <script defer src="./versions.js"></script>
   <!-- /web:head -->
 </head>
-<body>
-  <main>
-    <header>
-      <strong dir="ltr">last-train</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+<body data-theme="geo">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <strong data-text="appTitle">Last Train</strong>
+        <span class="meta-line" dir="ltr"><small id="version"></small> · by TaiOne</span>
+      </div>
+      <div class="top-actions">
+        <button id="themeToggle" type="button" class="pill-btn" aria-label="Switch visual theme">GEO</button>
+        <button id="muteBtn" type="button" class="icon-btn" aria-label="Toggle sound" aria-pressed="false">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
-  </main>
+
+    <main class="workspace">
+      <section class="stage-col" aria-label="Train track gauge">
+        <div class="mobile-hud" aria-live="off">
+          <div class="mh-item">
+            <span class="mh-label" data-text="station">Station</span>
+            <output id="mStationVal" class="num" dir="ltr">1/3</output>
+          </div>
+          <div class="mh-item">
+            <span class="mh-label" data-text="remain">To Mark</span>
+            <output id="mRemainVal" class="num" dir="ltr">240m</output>
+          </div>
+          <div class="mh-item">
+            <span class="mh-label" data-text="speed">Speed</span>
+            <output id="mSpeedVal" class="num" dir="ltr">50 km/h</output>
+          </div>
+        </div>
+
+        <div class="stage-wrap">
+          <canvas id="track" width="440" height="260" role="img" aria-label="Train braking distance gauge"></canvas>
+
+          <div id="stageOverlay" class="stage-overlay" hidden>
+            <div id="panelStation" class="overlay-card" hidden>
+              <span id="stopGradeBadge" class="badge-new">S</span>
+              <h2 class="overlay-title" data-text="stopped">Stopped</h2>
+              <output id="stopErrorVal" class="final-score num" dir="ltr">0.0m</output>
+              <p class="overlay-sub"><span data-text="score">Score</span>: <strong id="stopScoreVal" class="num" dir="ltr">0</strong></p>
+              <button id="nextStationBtn" type="button" class="primary-btn" data-text="nextStation">Next Station</button>
+            </div>
+
+            <div id="panelSummary" class="overlay-card" hidden>
+              <span id="newBestBadge" class="badge-new" data-text="newBest" hidden>New Best</span>
+              <h2 class="overlay-title" data-text="lineComplete">Line Complete</h2>
+              <output id="totalScoreVal" class="final-score num" dir="ltr">0</output>
+              <p class="overlay-sub"><span data-text="totalErr">Total Error</span>: <strong id="totalErrVal" class="num" dir="ltr">0.0m</strong></p>
+              <div class="overlay-actions">
+                <button id="retryBtn" type="button" class="primary-btn" data-text="playAgain">Play Again</button>
+                <button id="overlayShareBtn" type="button" class="secondary-btn" data-text="shareChallenge">Share</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lever-bar" role="group" aria-label="Master controller">
+          <button id="btnB3" type="button" class="notch-btn brake" data-notch="-3">B3</button>
+          <button id="btnB2" type="button" class="notch-btn brake" data-notch="-2">B2</button>
+          <button id="btnB1" type="button" class="notch-btn brake" data-notch="-1">B1</button>
+          <button id="btnN0" type="button" class="notch-btn active" data-notch="0">N</button>
+          <button id="btnP1" type="button" class="notch-btn power" data-notch="1">P1</button>
+          <button id="btnP2" type="button" class="notch-btn power" data-notch="2">P2</button>
+          <button id="btnP3" type="button" class="notch-btn power" data-notch="3">P3</button>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="Cab telemetry">
+        <div class="card telemetry-card">
+          <div class="stat-grid">
+            <div class="stat-cell">
+              <span class="stat-label" data-text="station">Station</span>
+              <output id="stationVal" class="stat-num num" dir="ltr">1 / 3</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="best">Best</span>
+              <output id="bestVal" class="stat-num num" dir="ltr">0</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="remain">To Mark</span>
+              <output id="remainVal" class="stat-num num" dir="ltr">240.0m</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="speed">Speed</span>
+              <output id="speedVal" class="stat-num num" dir="ltr">50 km/h</output>
+            </div>
+          </div>
+          <div class="slope-row">
+            <span data-text="slope">Grade</span>
+            <strong id="slopeVal" class="num" dir="ltr">0%</strong>
+          </div>
+        </div>
+
+        <div class="card log-card">
+          <div class="log-head"><span data-text="stopLog">Station Log</span></div>
+          <ul id="stopList" class="stop-list"></ul>
+          <p id="stopEmpty" class="stop-empty" data-text="noStopsYet">Stop within ±0.5m for Grade S.</p>
+        </div>
+
+        <div class="card action-card">
+          <button id="restartBtn" type="button" class="secondary-btn" data-text="restart">Restart</button>
+          <button id="share" type="button" class="share-btn" data-text="shareChallenge">Share</button>
+        </div>
+
+        <div class="card info-card">
+          <p class="desk-keys" data-text="deskKeys">← / → Brake / Power · Space Coast (N) · R Restart</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
   <dialog aria-labelledby="guide">
-    <form method="dialog">
+    <form method="dialog" class="dialog-head">
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
@@ -46,7 +156,14 @@
       <label for="language" data-text="language">Language</label>
       <select id="language" aria-label="Language"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+    <div class="how-to">
+      <h3 data-text="howToTitle">How to play</h3>
+      <ul>
+        <li data-text="ruleLever">Use the 7-notch lever (B3–B1 Brake, N Coast, P1–P3 Power) to stop the train cleanly on the 0.0m platform mark.</li>
+        <li data-text="ruleGrade">Watch the track slope and speed limit — stopping within ±0.5m earns Grade S (1000 pts).</li>
+        <li data-text="ruleLine">Complete all 3 stations in sequence to record your combined precision score and total error.</li>
+      </ul>
+    </div>
     <!-- web:install -->
     <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
     <p data-text="browserUpdates"></p>
