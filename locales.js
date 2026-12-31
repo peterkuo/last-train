@@ -35,7 +35,8 @@ const messages = {
     "checking": "Checking…",
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
-    "updateFailed": "Update failed. Try again when online."
+    "updateFailed": "Update failed. Try again when online.",
+    "shareApp": "Share this app"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -71,7 +72,8 @@ const messages = {
     "checking": "檢查中…",
     "latest": "已是最新版。",
     "updated": "新版已下載，下次開啟時生效。",
-    "updateFailed": "更新失敗，請確認連線後再試。"
+    "updateFailed": "更新失敗，請確認連線後再試。",
+    "shareApp": "分享這個 App"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -107,7 +109,8 @@ const messages = {
     "checking": "检查中…",
     "latest": "已是最新版。",
     "updated": "新版已下载，下次打开时生效。",
-    "updateFailed": "更新失败，请检查网络后重试。"
+    "updateFailed": "更新失败，请检查网络后重试。",
+    "shareApp": "分享这个 App"
   },
   "ja": {
     "name": "日本語",
@@ -143,7 +146,8 @@ const messages = {
     "checking": "確認中…",
     "latest": "最新のバージョンです。",
     "updated": "次回起動時に新しいバージョンが適用されます。",
-    "updateFailed": "更新できませんでした。接続を確認して再試行してください。"
+    "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
+    "shareApp": "このアプリを共有"
   },
   "ko": {
     "name": "한국어",
@@ -179,7 +183,8 @@ const messages = {
     "checking": "확인 중…",
     "latest": "최신 버전입니다.",
     "updated": "새 버전은 다음에 열 때 적용됩니다.",
-    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요."
+    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
+    "shareApp": "이 앱 공유하기"
   },
   "es": {
     "name": "Español",
@@ -215,7 +220,8 @@ const messages = {
     "checking": "Buscando…",
     "latest": "Ya tienes la última versión.",
     "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
-    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo."
+    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.",
+    "shareApp": "Compartir esta app"
   },
   "pt": {
     "name": "Português",
@@ -251,7 +257,8 @@ const messages = {
     "checking": "Verificando…",
     "latest": "Você já tem a versão mais recente.",
     "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
-    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente."
+    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente.",
+    "shareApp": "Compartilhar este app"
   },
   "fr": {
     "name": "Français",
@@ -287,7 +294,8 @@ const messages = {
     "checking": "Vérification…",
     "latest": "La version est à jour.",
     "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
-    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez."
+    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez.",
+    "shareApp": "Partager cette app"
   },
   "de": {
     "name": "Deutsch",
@@ -323,7 +331,8 @@ const messages = {
     "checking": "Suche läuft…",
     "latest": "Die Version ist aktuell.",
     "updated": "Das Update wird beim nächsten Öffnen wirksam.",
-    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut."
+    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
+    "shareApp": "Diese App teilen"
   },
   "it": {
     "name": "Italiano",
@@ -359,7 +368,8 @@ const messages = {
     "checking": "Verifica in corso…",
     "latest": "Hai già la versione più recente.",
     "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
-    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova."
+    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova.",
+    "shareApp": "Condividi questa app"
   },
   "ru": {
     "name": "Русский",
@@ -395,7 +405,8 @@ const messages = {
     "checking": "Проверка…",
     "latest": "У вас последняя версия.",
     "updated": "Новая версия будет доступна при следующем запуске.",
-    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку."
+    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку.",
+    "shareApp": "Поделиться приложением"
   },
   "tr": {
     "name": "Türkçe",
@@ -431,7 +442,8 @@ const messages = {
     "checking": "Kontrol ediliyor…",
     "latest": "Sürüm güncel.",
     "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
-    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin."
+    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin.",
+    "shareApp": "Bu uygulamayı paylaş"
   },
   "ar": {
     "name": "العربية",
@@ -467,7 +479,8 @@ const messages = {
     "checking": "جارٍ التحقّق…",
     "latest": "لديك أحدث إصدار.",
     "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.",
-    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا."
+    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا.",
+    "shareApp": "شارك هذا التطبيق"
   },
   "hi": {
     "name": "हिन्दी",
@@ -503,7 +516,8 @@ const messages = {
     "checking": "जाँच जारी है…",
     "latest": "आपके पास नवीनतम संस्करण है।",
     "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
-    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।"
+    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।",
+    "shareApp": "यह ऐप शेयर करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -539,7 +553,8 @@ const messages = {
     "checking": "যাচাই চলছে…",
     "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
     "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
-    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।"
+    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
+    "shareApp": "এই অ্যাপটি শেয়ার করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -575,7 +590,8 @@ const messages = {
     "checking": "Memeriksa…",
     "latest": "Versi sudah terbaru.",
     "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
-    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi."
+    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi.",
+    "shareApp": "Bagikan aplikasi ini"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -611,7 +627,8 @@ const messages = {
     "checking": "Đang kiểm tra…",
     "latest": "Bạn đang dùng phiên bản mới nhất.",
     "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.",
-    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại."
+    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại.",
+    "shareApp": "Chia sẻ ứng dụng này"
   },
   "th": {
     "name": "ไทย",
@@ -647,7 +664,8 @@ const messages = {
     "checking": "กำลังตรวจสอบ…",
     "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
     "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
-    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
+    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "shareApp": "แชร์แอปนี้"
   }
 };
 
@@ -674,7 +692,8 @@ const gameMessages = {
     "howToTitle": "How to play",
     "ruleLever": "Use the 7-notch lever (B3–B1 Brake, N Coast, P1–P3 Power) to stop the train cleanly on the 0.0m platform mark.",
     "ruleGrade": "Watch the track slope and speed limit — stopping within ±0.5m earns Grade S (1000 pts).",
-    "ruleLine": "Complete all 3 stations in sequence to record your combined precision score and total error."
+    "ruleLine": "Complete all 3 stations in sequence to record your combined precision score and total error.",
+    "shareApp": "Share this app"
   },
   "zh-TW": {
     "appTitle": "精準停車",
@@ -698,7 +717,8 @@ const gameMessages = {
     "howToTitle": "玩法說明",
     "ruleLever": "操作 7 段推桿（B3–B1 煞車、N 滑行、P1–P3 加速），讓列車精準停在 0.0m 停車標線。",
     "ruleGrade": "留意路線坡度與速限；誤差 ±0.5m 內可獲 S 級 1000 分，超速會扣分。",
-    "ruleLine": "連續完成 3 座車站，結算總分與累積總誤差。"
+    "ruleLine": "連續完成 3 座車站，結算總分與累積總誤差。",
+    "shareApp": "分享這個 App"
   },
   "zh-CN": {
     "appTitle": "精准停车",
@@ -722,7 +742,8 @@ const gameMessages = {
     "howToTitle": "玩法说明",
     "ruleLever": "操作 7 段推杆（B3–B1 刹车、N 滑行、P1–P3 加速），让列车精准停在 0.0m 停车标线。",
     "ruleGrade": "留意路线坡度与限速；误差 ±0.5m 内可获 S 级 1000 分，超速会扣分。",
-    "ruleLine": "连续完成 3 座车站，结算总分与累计总误差。"
+    "ruleLine": "连续完成 3 座车站，结算总分与累计总误差。",
+    "shareApp": "分享这个 App"
   },
   "ja": {
     "appTitle": "ラストトレイン",
@@ -746,7 +767,8 @@ const gameMessages = {
     "howToTitle": "遊び方",
     "ruleLever": "7段マスコン（B3〜P3）を操作して0.0m停止位置へぴったり停車させましょう。",
     "ruleGrade": "勾配と制限速度に注意。±0.5m以内でS評価（1000点）を獲得できます。",
-    "ruleLine": "3駅連続で停車し、合計スコアと合計誤差を競います。"
+    "ruleLine": "3駅連続で停車し、合計スコアと合計誤差を競います。",
+    "shareApp": "このアプリを共有"
   },
   "ko": {
     "appTitle": "라스트 트레인",
@@ -770,7 +792,8 @@ const gameMessages = {
     "howToTitle": "플레이 방법",
     "ruleLever": "7단 레버(B3–B1 제동, N 타행, P1–P3 가속)로 0.0m 정지선에 정확히 세우세요.",
     "ruleGrade": "경사와 제한 속도를 살피며 ±0.5m 이내에 정차하면 S 등급(1000점)입니다.",
-    "ruleLine": "3개 역을 연속 완주해 총점과 누적 오차를 기록합니다."
+    "ruleLine": "3개 역을 연속 완주해 총점과 누적 오차를 기록합니다.",
+    "shareApp": "이 앱 공유하기"
   },
   "es": {
     "appTitle": "Last Train",
@@ -794,7 +817,8 @@ const gameMessages = {
     "howToTitle": "Cómo jugar",
     "ruleLever": "Usa la palanca de 7 posiciones (B3–P3) para detener el tren justo en la marca 0.0m.",
     "ruleGrade": "Controla la pendiente y el límite de velocidad; ±0.5m otorga rango S (1000 pts).",
-    "ruleLine": "Completa las 3 estaciones para sumar tu puntuación y error total."
+    "ruleLine": "Completa las 3 estaciones para sumar tu puntuación y error total.",
+    "shareApp": "Compartir esta app"
   },
   "pt": {
     "appTitle": "Last Train",
@@ -818,7 +842,8 @@ const gameMessages = {
     "howToTitle": "Como jogar",
     "ruleLever": "Use a alavanca de 7 posições (B3–P3) para parar exatamente na marca 0.0m.",
     "ruleGrade": "Observe a inclinação e o limite de velocidade; ±0.5m rende nota S (1000 pts).",
-    "ruleLine": "Complete as 3 estações seguidas para registrar sua precisão."
+    "ruleLine": "Complete as 3 estações seguidas para registrar sua precisão.",
+    "shareApp": "Compartilhar este app"
   },
   "fr": {
     "appTitle": "Last Train",
@@ -842,7 +867,8 @@ const gameMessages = {
     "howToTitle": "Règles du jeu",
     "ruleLever": "Réglez le levier à 7 crans (B3–P3) pour vous arrêter exactement sur le repère 0.0m.",
     "ruleGrade": "Surveillez la pente et la limite de vitesse ; ±0.5m donne le rang S (1000 pts).",
-    "ruleLine": "Enchaînez les 3 gares pour mesurer votre précision globale."
+    "ruleLine": "Enchaînez les 3 gares pour mesurer votre précision globale.",
+    "shareApp": "Partager cette app"
   },
   "de": {
     "appTitle": "Last Train",
@@ -866,7 +892,8 @@ const gameMessages = {
     "howToTitle": "Spielanleitung",
     "ruleLever": "Steuere den 7-Stufen-Hebel (B3–P3), um exakt an der 0.0m-Marke anzuhalten.",
     "ruleGrade": "Achte auf Steigung und Tempolimit; ±0.5m bringt Rang S (1000 Punkte).",
-    "ruleLine": "Fahre alle 3 Bahnhöfe hintereinander für deine Gesamtwertung."
+    "ruleLine": "Fahre alle 3 Bahnhöfe hintereinander für deine Gesamtwertung.",
+    "shareApp": "Diese App teilen"
   },
   "it": {
     "appTitle": "Last Train",
@@ -890,7 +917,8 @@ const gameMessages = {
     "howToTitle": "Come giocare",
     "ruleLever": "Usa la leva a 7 tacche (B3–P3) per fermare il treno esattamente sulla linea 0.0m.",
     "ruleGrade": "Controlla pendenza e limite; entro ±0.5m ottieni grado S (1000 punti).",
-    "ruleLine": "Completa tutte e 3 le stazioni per il punteggio combinato."
+    "ruleLine": "Completa tutte e 3 le stazioni per il punteggio combinato.",
+    "shareApp": "Condividi questa app"
   },
   "ru": {
     "appTitle": "Last Train",
@@ -914,7 +942,8 @@ const gameMessages = {
     "howToTitle": "Как играть",
     "ruleLever": "Управляйте 7-позиционным рычагом (B3–P3), чтобы остановиться ровно у отметки 0.0 м.",
     "ruleGrade": "Учитывайте уклон и лимит скорости; ошибка в пределах ±0.5 м даёт ранг S.",
-    "ruleLine": "Пройдите 3 станции подряд и зафиксируйте суммарную точность."
+    "ruleLine": "Пройдите 3 станции подряд и зафиксируйте суммарную точность.",
+    "shareApp": "Поделиться приложением"
   },
   "tr": {
     "appTitle": "Last Train",
@@ -938,7 +967,8 @@ const gameMessages = {
     "howToTitle": "Nasıl oynanır",
     "ruleLever": "7 kademeli kolla (B3–P3) treni tam 0.0m işaretinde durdur.",
     "ruleGrade": "Eğime ve hız sınırına dikkat et; ±0.5m içinde S notu (1000 puan) alırsın.",
-    "ruleLine": "3 istasyonu tamamlayarak toplam hassasiyet puanını kaydet."
+    "ruleLine": "3 istasyonu tamamlayarak toplam hassasiyet puanını kaydet.",
+    "shareApp": "Bu uygulamayı paylaş"
   },
   "ar": {
     "appTitle": "Last Train",
@@ -962,7 +992,8 @@ const gameMessages = {
     "howToTitle": "طريقة اللعب",
     "ruleLever": "استخدم الذراع ذا 7 درجات (B3–P3) لإيقاف القطار بدقة عند علامة 0.0م.",
     "ruleGrade": "انتبه لميل المسار وحد السرعة؛ التوقف ضمن ±0.5م يمنح درجة S.",
-    "ruleLine": "أكمل المحطات الثلاث لتسجيل مجموع نقاط الدقة."
+    "ruleLine": "أكمل المحطات الثلاث لتسجيل مجموع نقاط الدقة.",
+    "shareApp": "شارك هذا التطبيق"
   },
   "hi": {
     "appTitle": "Last Train",
@@ -986,7 +1017,8 @@ const gameMessages = {
     "howToTitle": "कैसे खेलें",
     "ruleLever": "7-नॉच लीवर (B3–P3) से ट्रेन को ठीक 0.0m निशान पर रोकें।",
     "ruleGrade": "ढलान और गति सीमा देखें; ±0.5m के अंदर रुकने पर ग्रेड S (1000 अंक) मिलता है।",
-    "ruleLine": "कुल सटीकता स्कोर के लिए तीनों स्टेशन पूरे करें।"
+    "ruleLine": "कुल सटीकता स्कोर के लिए तीनों स्टेशन पूरे करें।",
+    "shareApp": "यह ऐप शेयर करें"
   },
   "bn": {
     "appTitle": "Last Train",
@@ -1010,7 +1042,8 @@ const gameMessages = {
     "howToTitle": "খেলার নিয়ম",
     "ruleLever": "৭-ধাপের লিভার (B3–P3) দিয়ে ট্রেনটিকে ঠিক 0.0m চিহ্নে থামান।",
     "ruleGrade": "ঢাল ও গতিসীমা খেয়াল রাখুন; ±0.5m এর মধ্যে থামলে গ্রেড S (1000 পয়েন্ট)।",
-    "ruleLine": "সম্মিলিত স্কোর পেতে পরপর ৩টি স্টেশন সম্পন্ন করুন।"
+    "ruleLine": "সম্মিলিত স্কোর পেতে পরপর ৩টি স্টেশন সম্পন্ন করুন।",
+    "shareApp": "এই অ্যাপটি শেয়ার করুন"
   },
   "id": {
     "appTitle": "Last Train",
@@ -1034,7 +1067,8 @@ const gameMessages = {
     "howToTitle": "Cara bermain",
     "ruleLever": "Atur tuas 7 tingkat (B3–P3) untuk menghentikan kereta tepat di garis 0.0m.",
     "ruleGrade": "Perhatikan kemiringan dan batas kecepatan; ±0.5m mendapat nilai S (1000 poin).",
-    "ruleLine": "Selesaikan 3 stasiun berurutan untuk skor presisi gabungan."
+    "ruleLine": "Selesaikan 3 stasiun berurutan untuk skor presisi gabungan.",
+    "shareApp": "Bagikan aplikasi ini"
   },
   "vi": {
     "appTitle": "Last Train",
@@ -1058,7 +1092,8 @@ const gameMessages = {
     "howToTitle": "Cách chơi",
     "ruleLever": "Dùng cần gạt 7 nấc (B3–P3) để dừng tàu chuẩn xác tại vạch 0.0m.",
     "ruleGrade": "Quan sát độ dốc và giới hạn tốc độ; dừng trong ±0.5m đạt hạng S (1000 điểm).",
-    "ruleLine": "Hoàn thành cả 3 ga để tổng kết điểm chính xác và tổng sai số."
+    "ruleLine": "Hoàn thành cả 3 ga để tổng kết điểm chính xác và tổng sai số.",
+    "shareApp": "Chia sẻ ứng dụng này"
   },
   "th": {
     "appTitle": "Last Train",
@@ -1082,7 +1117,8 @@ const gameMessages = {
     "howToTitle": "วิธีเล่น",
     "ruleLever": "ใช้คันโยก 7 ระดับ (B3–P3) เพื่อจอดรถไฟให้ตรงเส้น 0.0m พอดี",
     "ruleGrade": "ระวังความชันและจำกัดความเร็ว จอดภายใน ±0.5m รับเกรด S (1000 คะแนน)",
-    "ruleLine": "จอดให้ครบทั้ง 3 สถานีเพื่อสรุปคะแนนความแม่นยำรวม"
+    "ruleLine": "จอดให้ครบทั้ง 3 สถานีเพื่อสรุปคะแนนความแม่นยำรวม",
+    "shareApp": "แชร์แอปนี้"
   }
 };
 
